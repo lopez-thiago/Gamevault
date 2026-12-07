@@ -1,82 +1,113 @@
-alert ("Bienvenido a Gamevault")
-let total= 0
-let continuar = "si"
-let catalogoJuegos = ["Minecraft","GTA V","Red Dead Redemption 2", "Hollow Knight", "Terraria"]
-catalogoJuegos.push ("Fortnite")
-catalogoJuegos.unshift("Cyberpunk 2077");
-let eliminado = catalogoJuegos.pop();
-catalogoJuegos.splice(2, 1, "Slime Rancher");
-console.log ("se ha eliminado este juego:" + eliminado)
-let stockJuegos = prompt("¿Que juego deseas buscar?");
-catalogoJuegos.includes(stockJuegos);
-if (catalogoJuegos.includes(stockJuegos)){
-    console.log("su juego se encuentra en stock")
+
+alert("¡Bienvenido a Gamevault!");
+
+let total = 0;
+let continuar = "si";
+
+class Juego {
+    constructor(id, nombre, precio, categoria, stock) {
+        this.id = id;
+        this.nombre = nombre;
+        this.precio = precio;
+        this.categoria = categoria;
+        this.stock = stock;
+    }
+
+    vender(cantidad) {
+        if (cantidad > 0 && cantidad <= this.stock) {
+            this.stock -= cantidad;
+            console.log("Venta realizada: " + this.nombre);
+            console.log("Stock restante: " + this.stock);
+            return true;
+        } else {
+            console.log("Cantidad inválida o stock insuficiente.");
+            return false;
+        }
+    }
 }
-else{
-    console.log("su juego no se encuentra en stock")
-}
-let posicion = catalogoJuegos.indexOf(stockJuegos);
-if (posicion !== -1) {
-    console.log("El juego se encuentra en la posición: " + posicion);
-}
-else{
-     console.log("El juego no se encuentra");
-}
+
+const juego1 = new Juego(1, "Cyberpunk 2077", 18000, "Rol", 5);
+const juego2 = new Juego(2, "Minecraft", 15000, "Supervivencia", 4);
+const juego3 = new Juego(3, "Slime Rancher", 7000, "Aventura", 8);
+const juego4 = new Juego(4, "Red Dead Redemption 2", 20000, "Acción", 6);
+const juego5 = new Juego(5, "Hollow Knight", 8000, "Metroidvania", 10);
+const juego6 = new Juego(6, "Terraria", 5000, "Aventura", 10);
+const juego7 = new Juego(7, "GTA V", 15000, "Acción", 6);
+
+const catalogoJuegos = [
+    juego1, juego2, juego3, juego4,
+    juego5, juego6, juego7
+];
+
 function mostrarCatalogo() {
     console.log("===== GAMEVAULT =====");
 
-    for (const juego of catalogoJuegos) {
-        console.log(juego);
+    for (let juego of catalogoJuegos) {
+        console.log(
+            juego.id + ". " +
+            juego.nombre +
+            " - $" + juego.precio +
+            " - Stock: " + juego.stock
+        );
+    }
+}
+
+function calcularTotal(precio, cantidad) {
+    return precio * cantidad;
+}
+
+const mostrarResultado = (mensaje) => {
+    console.log(mensaje);
+};
+
+mostrarCatalogo();
+
+setTimeout(() => {
+    let nombreJuego = prompt("¿Qué juego deseas buscar?");
+
+    if (nombreJuego !== null && nombreJuego !== "") {
+        let posicion = catalogoJuegos.findIndex(
+            juego => juego.nombre.toLowerCase() === nombreJuego.toLowerCase()
+        );
+
+        if (posicion !== -1) {
+            console.log("El juego se encuentra en la posición: " + posicion);
+        } else {
+            console.log("El juego no se encuentra.");
+        }
     }
 
-    console.log("===== PRECIOS =====");
-    console.log("$18000");
-    console.log("$15000");
-    console.log("$7000");
-    console.log("$20000");
-    console.log("$8000");
-    console.log("$5000");
-}
-function calcularTotal(precio, cantidad){
- return precio * cantidad
-}
-const mostrarResultado = (mensaje) => {
-    console.log(mensaje)
-}
-mostrarCatalogo();
-while (continuar == "si"){ 
-let eleccion = Number(prompt("elije el numero de juego que deseas añadir al carro"))
-let cantidad = Number(prompt("¿Cuantas copias deseas añadir?"))
-if (cantidad <= 0){console.log ("no se puede realizar la operacion")}
-else{ if (eleccion == 1) {
-    console.log("Cyberpunk 2077 añadido al carrito");
-    total += calcularTotal(18000, cantidad);
-}
-else if (eleccion == 2) {
-    console.log("Minecraft añadido al carrito");
-    total += calcularTotal(15000, cantidad);
-}
-else if (eleccion == 3) {
-    console.log("Slime Rancher añadido al carrito");
-    total += calcularTotal(7000, cantidad);
-}
-else if (eleccion == 4) {
-    console.log("Red Dead Redemption 2 añadido al carrito");
-    total += calcularTotal(20000, cantidad);
-}
-else if (eleccion == 5) {
-    console.log("Hollow Knight añadido al carrito");
-    total += calcularTotal(8000, cantidad);
-}
-else if (eleccion == 6) {
-    console.log("Terraria añadido al carrito");
-    total += calcularTotal(5000, cantidad);
-}
-else {
-    console.log("No se encontró el juego");
-}
+    while (continuar === "si") {
+        let eleccion = Number(prompt("Ingresá el número del juego que deseas comprar."));
 
-continuar = prompt("Desea continuar la compra si/no")
- }}
- mostrarResultado("El total de su compra es de $" + total)
-alert("Compra realizada con exito,¡Vuelva pronto! ")
+        if (eleccion === 0) {
+            break;
+        }
+
+        let juegoSeleccionado = catalogoJuegos[eleccion - 1];
+
+        if (juegoSeleccionado) {
+            let cantidad = Number(prompt("¿Cuántas copias deseas comprar?"));
+
+            if (juegoSeleccionado.vender(cantidad)) {
+                total += calcularTotal(juegoSeleccionado.precio, cantidad);
+
+                console.log("Subtotal: $" + calcularTotal(juegoSeleccionado.precio, cantidad));
+            }
+        } else {
+            console.log("No se encontró el juego seleccionado.");
+        }
+
+        continuar = prompt("¿Deseas continuar comprando? Escribí si/no.");
+
+        if (continuar === null) {
+            continuar = "no";
+        }
+    }
+
+    mostrarResultado("El total de tu compra es de $" + total);
+
+    alert("Compra finalizada, Total: $" + total + "¡Gracias por visitar Gamevault!");
+
+}, 0);
+
