@@ -38,20 +38,44 @@ const catalogoJuegos = [
     juego1, juego2, juego3, juego4,
     juego5, juego6, juego7
 ];
-
 function mostrarCatalogo() {
     console.log("===== GAMEVAULT =====");
 
-    for (let juego of catalogoJuegos) {
+    catalogoJuegos.forEach((juego, indice) => {
         console.log(
-            juego.id + ". " +
-            juego.nombre +
-            " - $" + juego.precio +
-            " - Stock: " + juego.stock
-        );
+            indice + ". " +  juego.nombre +  " - $" + juego.precio + " - Stock: " + juego.stock);
+    });
+}
+function filtrarPorPrecio(precioMaximo) {
+    let juegosFiltrados = catalogoJuegos.filter(
+        juego => juego.precio <= precioMaximo
+    );
+
+    console.log("Juegos con precio de hasta $" + precioMaximo);
+
+    juegosFiltrados.forEach((juego) => {
+        console.log(juego.nombre + " - $" + juego.precio);
+    });
+}
+function mostrarNombres() {
+    let nombresJuegos = catalogoJuegos.map(
+        juego => juego.nombre
+    );
+
+    console.log("===== NOMBRES DE LOS JUEGOS =====");
+    console.log(nombresJuegos);
+}
+function buscarPosicion(nombre) {
+    let posicion = catalogoJuegos.findIndex(
+        juego => juego.nombre.toLowerCase() === nombre.toLowerCase()
+    );
+
+    if (posicion !== -1) {
+        console.log("El juego se encuentra en la posición: " + posicion);
+    } else {
+        console.log("El juego no se encuentra en el catálogo.");
     }
 }
-
 function calcularTotal(precio, cantidad) {
     return precio * cantidad;
 }
@@ -66,17 +90,26 @@ setTimeout(() => {
     let nombreJuego = prompt("¿Qué juego deseas buscar?");
 
     if (nombreJuego !== null && nombreJuego !== "") {
-        let posicion = catalogoJuegos.findIndex(
+        let juegoEncontrado = catalogoJuegos.find(
             juego => juego.nombre.toLowerCase() === nombreJuego.toLowerCase()
         );
 
-        if (posicion !== -1) {
-            console.log("El juego se encuentra en la posición: " + posicion);
+        if (juegoEncontrado) {
+            console.log("Juego encontrado:");
+            console.log(juegoEncontrado);
         } else {
             console.log("El juego no se encuentra.");
         }
     }
+let precioMaximo = Number(prompt("¿Cuál es el precio máximo que deseas gastar?"));
 
+filtrarPorPrecio(precioMaximo);
+mostrarNombres();
+let nombrePosicion = prompt("¿Qué juego deseas ubicar en el catálogo?");
+
+if (nombrePosicion !== null && nombrePosicion !== "") {
+    buscarPosicion(nombrePosicion);
+}
     while (continuar === "si") {
         let eleccion = Number(prompt("Ingresá el número del juego que deseas comprar."));
 
@@ -98,7 +131,7 @@ setTimeout(() => {
             console.log("No se encontró el juego seleccionado.");
         }
 
-        continuar = prompt("¿Deseas continuar comprando? Escribí si/no.");
+        continuar = prompt("¿Quieres continuar la compra? Escribí si/no.");
 
         if (continuar === null) {
             continuar = "no";
@@ -107,7 +140,7 @@ setTimeout(() => {
 
     mostrarResultado("El total de tu compra es de $" + total);
 
-    alert("Compra finalizada, Total: $" + total + "¡Gracias por visitar Gamevault!");
+    alert("Compra finalizada. Total: $" + total + " ¡Gracias por visitar Gamevault!");
 
 }, 0);
 
