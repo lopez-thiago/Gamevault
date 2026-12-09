@@ -129,5 +129,35 @@ buscador.addEventListener("keyup", () => {
 
     mostrarCatalogo(juegosFiltrados);
 });
+function obtenerJuegos() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (catalogoJuegos.length > 0) {
+                resolve(catalogoJuegos);
+            } else {
+                reject("No hay juegos disponibles");
+            }
+        }, 2000);
+    });
+}
 
-mostrarCatalogo();
+async function cargarCatalogo() {
+    try {
+        mensaje.textContent = "Cargando catálogo...";
+
+        let juegos = await obtenerJuegos();
+
+        mostrarCatalogo(juegos);
+        mensaje.textContent = juegos.length + " juegos cargados correctamente.";
+
+    } catch (error) {
+        mensaje.textContent = "No se pudo cargar el catálogo. Intentá nuevamente.";
+    } finally {
+        mensaje.textContent = "Carga del catálogo finalizada.";
+    }
+}
+
+cargarCatalogo();
+setTimeout(() => {
+    mensaje.textContent = "¡Oferta especial! Tenés un 10% de descuento en tu próxima compra.";
+}, 4000);
